@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Сайт флориста "Сакура" 🌸</title>
+    <style>
+        /* Общие стили */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #5D5D5D;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .navbar {
+            background: #8EA8C3;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-menu {
+            padding: 15px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 15px;
+        }
+
+        .nav-link:hover {
+            color: #FFE5D9;
+            transform: scale(1.1);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FFE5D9;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .hero-sakura {
+            min-height: 100vh;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 0 5%;
+            background: linear-gradient(to bottom right, #C9E4E7, #B5D8CC);
+            position: relative;
+        }
+
+        .content h1, .content h2, .content p {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        .content h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #5D5D5D;
+            margin-bottom: 20px;
+            animation-delay: 0.2s;
+        }
+
+        .content h2 {
+            font-size: 23px;
+            font-weight: 500;
+            color: #5D5D5D;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            animation-delay: 0.4s;
+        }
+
+        .content p {
+            font-size: 18px;
+            color: #5D5D5D;
+            line-height: 1.7;
+            animation-delay: 0.6s;
+        }
+
+        .buttons button {
+            background: #8EA8C3;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .buttons button:hover {
+            background: #6B8EA6;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Стили для второй секции */
+        .achievements-section {
+            width: 100%;
+            min-height: 100vh;
+            padding: 80px 0;
+            background-color: #FFE5D9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #5D5D5D;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #8EA8C3;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #5D5D5D;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .achievement-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(93, 93, 93, 0.1);
+            transition: box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .achievement-card:hover {
+            box-shadow: 0 15px 35px rgba(93, 93, 93, 0.15);
+        }
+
+        .card-icon {
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #8EA8C3 0%, #6B8EA6 100%);
+            color: white;
+            font-size: 3.5rem;
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #5D5D5D;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card-text {
+            color: #5D5D5D;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card-stats {
+            display: flex;
+            align-items: center;
+            color: #8EA8C3;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .card-stats i {
+            margin-right: 8px;
+        }
+
+        /* Стили для секции технологий */
+        .tech-section {
+            width: 100%;
+            min-height: 100vh;
+            padding: 100px 0;
+            background: linear-gradient(135deg, #C9E4E7 0%, #B5D8CC 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(142, 168, 195, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(181, 216, 204, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .tech-section .section-title {
+            color: #5D5D5D;
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+        }
+
+        .tech-section .section-title:after {
+            background-color: #8EA8C3;
+            width: 120px;
+            height: 5px;
+            bottom: -15px;
+        }
+
+        .tech-section .section-subtitle {
+            color: #5D5D5D;
+            font-size: 1.4rem;
+            max-width: 900px;
+        }
+
+        /* Контейнер для карточек в шахматном порядке */
+        .tech-cards-container {
+            position: relative;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Центральная линия */
+        .tech-cards-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 6px;
+            background: linear-gradient(to bottom, transparent, #8EA8C3, transparent);
+            transform: translateX(-50%);
+            opacity: 0.6;
+        }
+
+        /* Карточки технологий */
+        .tech-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            border-radius: 25px;
+            border: 2px solid rgba(142, 168, 195, 0.3);
+            transition: all 0.4s ease;
+            width: 42%;
+            margin-bottom: 80px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(142, 168, 195, 0.15);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(142, 168, 195, 0.25);
+            border-color: #8EA8C3;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Карточки слева */
+        .tech-card.left {
+            margin-right: auto;
+            text-align: right;
+        }
+
+        /* Карточки справа */
+        .tech-card.right {
+            margin-left: auto;
+        }
+
+        /* Иконки */
+        .tech-card .card-icon {
+            background: rgba(142, 168, 195, 0.15);
+            color: #5D5D5D;
+            font-size: 4rem;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover .card-icon {
+            background: rgba(142, 168, 195, 0.25);
+            transform: scale(1.15);
+        }
+
+        .tech-card.left .card-icon {
+            margin-left: auto;
+        }
+
+        .tech-card.right .card-icon {
+            margin-right: auto;
+        }
+
+        /* Заголовки и текст */
+        .tech-card .card-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #5D5D5D;
+            font-weight: 700;
+        }
+
+        .tech-card .card-text {
+            color: #5D5D5D;
+            line-height: 1.8;
+            font-size: 1.3rem;
+        }
+
+        /* Большие фотографии на центральной линии */
+        .tech-card-image {
+            position: absolute;
+            top: 50%;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            overflow: hidden;
+            transform: translateY(-50%);
+            border: 5px solid white;
+            box-shadow: 0 0 0 5px #8EA8C3, 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            z-index: 10;
+        }
+
+        .tech-card:hover .tech-card-image {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 0 0 5px #6B8EA6, 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .tech-card.left .tech-card-image {
+            right: -260px;
+        }
+
+        .tech-card.right .tech-card-image {
+            left: -260px;
+        }
+
+        .tech-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @media (max-width: 1200px) {
+            .tech-cards-container {
+                max-width: 1000px;
+            }
+            
+            .tech-card-image {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .tech-card.left .tech-card-image {
+                right: -220px;
+            }
+            
+            .tech-card.right .tech-card-image {
+                left: -220px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .tech-section .section-title {
+                font-size: 2.8rem;
+            }
+            
+            .tech-section .section-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .tech-card .card-title {
+                font-size: 1.7rem;
+            }
+            
+            .tech-card .card-text {
+                font-size: 1.1rem;
+            }
+            
+            .tech-card .card-icon {
+                font-size: 3.5rem;
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1rem;
+                padding: 0 15px;
+            }
+            
+            .content h1 {
+                font-size: 36px;
+            }
+            
+            .hero-sakura {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 5%;
+            }
+            
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: #8EA8C3;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+            
+            /* Адаптивность для секции технологий */
+            .tech-card {
+                width: 90%;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                text-align: left !important;
+                padding: 30px;
+                margin-bottom: 60px;
+            }
+            
+            .tech-card-image {
+                display: none;
+            }
+            
+            .tech-cards-container::before {
+                display: none;
+            }
+            
+            .tech-card .card-icon {
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+            
+            .tech-section .section-title {
+                font-size: 2.3rem;
+            }
+            
+            .tech-section .section-subtitle {
+                font-size: 1.1rem;
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tech-section {
+                padding: 60px 0;
+            }
+            
+            .tech-card {
+                padding: 25px;
+            }
+            
+            .tech-card .card-title {
+                font-size: 1.5rem;
+            }
+            
+            .tech-card .card-text {
+                font-size: 1rem;
+            }
+            
+            .tech-card .card-icon {
+                font-size: 3rem;
+                width: 90px;
+                height: 90px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link">Главная</a>
+                <a href="#" class="nav-link">Достижения</a>
+                <a href="#" class="nav-link">Технологии</a>
+                <a href="#" class="nav-link">Услуги</a>
+                <a href="#" class="nav-link">Контакты</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="hero-sakura">
+        <div class="content">
+            <h1>Привет! Я Диана — дизайнер и мастер икебаны</h1>
+            <h2>Создаю гармонию в пространстве через искусство цветочных композиций</h2>
+            <p>Превращаю обычные интерьеры в оазисы спокойствия и красоты.</p>
+            <div class="buttons">
+                <button name="button">Заказать композицию</button>
+            </div>
+        </div>
+        <div class="images">
+           <img src="C:\Users\Diana\Desktop\WEB-дизайн\ЛАБ4\5-no-bg-preview1 (carve_photos)-edited-free (carve.photos).png" alt="Веточка сакуры">
+        </div>
+    </section>
+
+    <!-- Секция достижений -->
+    <section class="achievements-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Наши достижения</h2>
+                <p class="section-subtitle">За годы работы мы достигли значительных результатов, которые подтверждают качество наших услуг и доверие клиентов</p>
+            </div>
+            
+            <div class="achievements-grid">
+                <!-- Карточка 1 -->
+                <div class="achievement-card">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Рост клиентской базы</h3>
+                        <p class="card-text">За последний год количество наших постоянных клиентов увеличилось на 40%.</p>
+                        <div class="card-stats">
+                            <i class="fas fa-chart-line"></i>
+                            <span>+40% за год</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка 2 -->
+                <div class="achievement-card">
+                    <div class="card-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Премия качества</h3>
+                        <p class="card-text">Мы получили престижную награду "Золотая ветвь" за высокое качество продукции.</p>
+                        <div class="card-stats">
+                            <i class="fas fa-trophy"></i>
+                            <span>Премия "Золотая ветвь"</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка 3 -->
+                <div class="achievement-card">
+                    <div class="card-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Сертификация</h3>
+                        <p class="card-text">Наша продукция получила международный сертификат EcoStandard.</p>
+                        <div class="card-stats">
+                            <i class="fas fa-certificate"></i>
+                            <span>EcoStandard Certified</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка 4 -->
+                <div class="achievement-card">
+                    <div class="card-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Международное признание</h3>
+                        <p class="card-text">Мы расширили поставки и теперь наши товары доступны не только в РБ.</p>
+                        <div class="card-stats">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>15 стран мира</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка 5 -->
+                <div class="achievement-card">
+                    <div class="card-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Высокая оценка клиентов</h3>
+                        <p class="card-text">96% наших клиентов рекомендуют нас своим друзьям и знакомым.</p>
+                        <div class="card-stats">
+                            <i class="fas fa-star"></i>
+                            <span>96% рекомендаций</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка 6 -->
+                <div class="achievement-card">
+                    <div class="card-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Устойчивое развитие</h3>
+                        <p class="card-text">Мы посадили более 5000 сакур для восстановления природных ландшафтов.</p>
+                        <div class="card-stats">
+                            <i class="fas fa-tree"></i>
+                            <span>5000+ посаженных деревьев</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция технологий -->
+    <section class="tech-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Наши технологии</h2>
+                <p class="section-subtitle">Используем современные подходы и инновационные методики для создания уникальных цветочных композиций</p>
+            </div>
+            
+            <div class="tech-cards-container">
+                <!-- Карточка 1 (слева) -->
+                <div class="tech-card left">
+                    <div class="card-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Искусство икебаны</h3>
+                        <p class="card-text">Традиционные японские техники составления цветочных композиций, приносящие гармонию и баланс в любое пространство. Мы изучаем древние методы и адаптируем их к современным интерьерам.</p>
+                    </div>
+                    <div class="tech-card-image">
+                        <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&h=500&q=80" alt="Икебана">
+                    </div>
+                </div>
+                
+                <!-- Карточка 2 (справа) -->
+                <div class="tech-card right">
+                    <div class="card-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Современные методики</h3>
+                        <p class="card-text">Инновационные подходы к флористике, сочетающие классические принципы с современными тенденциями дизайна. Мы постоянно изучаем новые материалы и техники для создания уникальных работ.</p>
+                    </div>
+                    <div class="tech-card-image">
+                        <img src="C:\Users\Diana\Desktop\WEB-дизайн\ЛАБ4\bridal_blossom_bouquet_wallpaper.webp" alt="Современные методики">
+                    </div>
+                </div>
+                
+                <!-- Карточка 3 (слева) -->
+                <div class="tech-card left">
+                    <div class="card-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Экологичные материалы</h3>
+                        <p class="card-text">Используем только натуральные и биоразлагаемые материалы, заботясь о природе и вашем здоровье. Наши поставщики проходят строгий отбор на соответствие экологическим стандартам.</p>
+                    </div>
+                    <div class="tech-card-image">
+                        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&h=500&q=80" alt="Экологичные материалы">
+                    </div>
+                </div>
+                
+                <!-- Карточка 4 (справа) -->
+                <div class="tech-card right">
+                    <div class="card-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Индивидуальный подход</h3>
+                        <p class="card-text">Каждая композиция создается с учетом ваших пожеланий, особенностей помещения и энергетики пространства. Мы проводим консультации и создаем эскизы перед началом работы.</p>
+                    </div>
+                    <div class="tech-card-image">
+                        <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&h=500&q=80" alt="Индивидуальный подход">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Скрипт для мобильного меню
+        document.getElementById('navToggle').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
